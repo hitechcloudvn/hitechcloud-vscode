@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+.smoke/
+.vscode-test/
+coverage/
+*.vsix
+*.log
+.env
+.env.*

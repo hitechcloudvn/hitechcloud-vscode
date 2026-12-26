@@ -1,0 +1,112 @@
+# HiTechCloud for Visual Studio Code
+
+[Tiếng Việt](README.vi.md) · [Documentation](https://developers.hitechcloud.vn/vscode) · [User API](https://developers.hitechcloud.vn/user-api) · [Connect MCP](https://developers.hitechcloud.vn/ket-noi-mcp)
+
+Manage your HiTechCloud account without leaving the editor: browse services, domains, DNS zones, invoices and support tickets, call any User API endpoint, and give GitHub Copilot (agent mode) access to your account through the HiTechCloud MCP server.
+
+## Features
+
+| Area | What you get |
+| --- | --- |
+| Sign in | Personal token (`hbuat_…`, recommended) or email/password with automatic token refresh and 2FA when the server asks for it. Credentials live only in VS Code SecretStorage (OS keychain). |
+| Activity Bar | **Account** (name, email, credit), **Services**, **Domains** (inline “Show nameservers”), **DNS** (zones and records; add/delete with confirmation), **Invoices** and **Support tickets** (open on my.hitechcloud.vn). |
+| Call API… | Pick a method and path, enter a JSON body, and see the response in a JSON editor. Write requests ask for confirmation. |
+| MCP | Registers `https://mcp.hitechcloud.vn/mcp` with VS Code through the official `mcpServerDefinitionProviders` contribution. VS Code handles OAuth 2.1; optionally send your personal token instead. Commands to add the server to `.vscode/mcp.json` or copy a config for Cursor, Claude and Windsurf. |
+| Snippets | `hitechcloud-…` snippets for curl, fetch (JS/TS), Python, Go, PHP, MCP JSON configs and HiTechCloud AI Hub (OpenAI-compatible, rolling out). |
+| Walkthrough | **Get started with HiTechCloud** in the Welcome page. |
+| Languages | English and Vietnamese (follows the VS Code display language). |
+
+## Install
+
+From a release:
+
+```bash
+code --install-extension hitechcloud-0.1.0.vsix
+```
+
+Download the `.vsix` from [GitHub Releases](https://github.com/hitechcloudvn/hitechcloud-vscode/releases). Marketplace listings (publisher `hitechcloud`, id `hitechcloud.hitechcloud`) will follow.
+
+## Getting started
+
+1. Create a personal token at [my.hitechcloud.vn](https://my.hitechcloud.vn) → **API & MCP** and choose its scopes and lifetime.
+2. Run **HiTechCloud: Sign in with personal token** from the Command Palette and paste the token.
+3. Open the **HiTechCloud** view in the Activity Bar.
+
+> **Endpoint note.** The default environment is `production` (`https://api.hitechcloud.vn`). Until that host opens, set **HiTechCloud › Environment** to `legacy` (`https://my.hitechcloud.vn/api`) or set the `HITECHCLOUD_API_URL` environment variable. The extension offers to switch automatically when production is unreachable.
+
+## Settings
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `hitechcloud.environment` | `production` | `production` = `https://api.hitechcloud.vn`, `ote` = `https://ote.hitechcloud.vn` (sandbox), `legacy` = `https://my.hitechcloud.vn/api`. |
+| `hitechcloud.apiUrl` | empty | Overrides the base URL. Precedence: this setting, then `HITECHCLOUD_API_URL`, then the environment. |
+| `hitechcloud.mcp.enabled` | `true` | Register the HiTechCloud MCP server with VS Code. |
+| `hitechcloud.mcp.usePersonalToken` | `false` | Send the stored personal token as the MCP `Authorization` header instead of OAuth. |
+| `hitechcloud.mcp.url` | `https://mcp.hitechcloud.vn/mcp` | MCP server URL. |
+
+The OTE sandbox uses the public demo account `demo@ote.hitechcloud.vn` / `ote-demo-2026` once it is open.
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| HiTechCloud: Sign in with personal token | Store an `hbuat_…` token. |
+| HiTechCloud: Sign in with email/password | JWT sign-in; prompts for a 2FA code when the server requests it. |
+| HiTechCloud: Sign out | Clears stored credentials (and revokes the JWT session). |
+| HiTechCloud: Refresh | Reload all views. |
+| HiTechCloud: Call API… | Send any User API request. |
+| HiTechCloud: Add MCP server to workspace (.vscode/mcp.json) | Adds the server entry (never writes a token). |
+| HiTechCloud: Copy MCP config for Cursor/Claude/Windsurf | Copies a ready-to-paste config. |
+
+## MCP for AI assistants
+
+Once installed, the **HiTechCloud** MCP server appears in VS Code’s MCP server list. In Copilot Chat (agent mode), start it and sign in with HiTechCloud ID; choose the scopes (for example `services:read`, `dns:manage`) on the consent screen. Actions that cost money, are destructive or reveal secrets require `confirm: true`, so the assistant must ask you first.
+
+Configuration for other clients:
+
+```json
+{
+  "mcpServers": {
+    "hitechcloud": { "url": "https://mcp.hitechcloud.vn/mcp" }
+  }
+}
+```
+
+See [developers.hitechcloud.vn/ket-noi-mcp](https://developers.hitechcloud.vn/ket-noi-mcp) and [developers.hitechcloud.vn/mcp-khach-hang](https://developers.hitechcloud.vn/mcp-khach-hang).
+
+## Security
+
+* Tokens are stored only in SecretStorage and are never written to settings, workspace files or logs.
+* `.vscode/mcp.json` created by the extension contains only the server URL; OAuth is handled by VS Code.
+* Requests that change data (Call API with POST/PUT/PATCH/DELETE, DNS add/delete) require a confirmation dialog.
+* The client retries `429`/`503` responses a limited number of times, honouring `Retry-After`.
+
+## Related projects
+
+| Repository | Description |
+| --- | --- |
+| [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk) | Multi-language SDK and OpenAPI document for the User API |
+| [hitechcloud-cli](https://github.com/hitechcloudvn/hitechcloud-cli) | `hitechcloud` command-line tool |
+| [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) | Agent Skills and Claude Code plugin |
+
+## Development
+
+```bash
+npm ci
+npm run lint && npm run typecheck && npm test
+npm run build
+xvfb-run -a npm run test:integration   # extension host test
+npx @vscode/vsce package --no-dependencies
+```
+
+Press `F5` in VS Code with this folder open to launch an Extension Development Host.
+
+Live read-only smoke test of the API client (credentials from the environment, never printed):
+
+```bash
+HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api HITECHCLOUD_TOKEN=hbuat_… npm run smoke
+```
+
+## License
+
+[MIT](LICENSE)

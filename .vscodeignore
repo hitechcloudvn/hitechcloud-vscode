@@ -1,0 +1,13 @@
+**
+!dist/extension.js
+!package.json
+!package.nls.json
+!package.nls.*.json
+!l10n/**
+!snippets/**
+!media/**
+!images/icon.png
+!README.md
+!README.vi.md
+!CHANGELOG.md
+!LICENSE

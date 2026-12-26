@@ -1,0 +1,110 @@
+# HiTechCloud cho Visual Studio Code
+
+[English](README.md) · [Tài liệu](https://developers.hitechcloud.vn/vscode) · [User API](https://developers.hitechcloud.vn/user-api) · [Kết nối MCP](https://developers.hitechcloud.vn/ket-noi-mcp)
+
+Quản lý tài khoản HiTechCloud ngay trong trình soạn thảo: xem dịch vụ, tên miền, vùng DNS, hoá đơn và phiếu hỗ trợ, gọi mọi endpoint User API, và cho GitHub Copilot (chế độ agent) làm việc với tài khoản của bạn qua máy chủ MCP HiTechCloud.
+
+## Tính năng
+
+| Nhóm | Nội dung |
+| --- | --- |
+| Đăng nhập | Token cá nhân (`hbuat_…`, khuyên dùng) hoặc email/mật khẩu, tự làm mới token, hỏi mã 2FA khi máy chủ yêu cầu. Thông tin đăng nhập chỉ lưu trong VS Code SecretStorage (kho khoá của hệ điều hành). |
+| Activity Bar | **Tài khoản** (tên, email, tín dụng), **Dịch vụ**, **Tên miền** (nút “Xem nameserver”), **DNS** (vùng và bản ghi; thêm/xoá có hộp xác nhận), **Hoá đơn** và **Phiếu hỗ trợ** (mở trên my.hitechcloud.vn). |
+| Gọi API… | Chọn phương thức, đường dẫn, nhập JSON, xem kết quả trong trình soạn thảo JSON. Yêu cầu ghi luôn hỏi xác nhận. |
+| MCP | Đăng ký `https://mcp.hitechcloud.vn/mcp` với VS Code bằng contribution chính thức `mcpServerDefinitionProviders`. VS Code tự xử lý OAuth 2.1; tuỳ chọn gửi token cá nhân thay thế. Có lệnh thêm vào `.vscode/mcp.json` và sao chép cấu hình cho Cursor, Claude, Windsurf. |
+| Snippet | `hitechcloud-…` cho curl, fetch (JS/TS), Python, Go, PHP, cấu hình MCP JSON và HiTechCloud AI Hub (kiểu OpenAI, đang triển khai). |
+| Walkthrough | **Bắt đầu với HiTechCloud** trong trang Welcome. |
+| Ngôn ngữ | Tiếng Anh và tiếng Việt (theo ngôn ngữ hiển thị của VS Code). |
+
+## Cài đặt
+
+Từ bản phát hành:
+
+```bash
+code --install-extension hitechcloud-0.1.0.vsix
+```
+
+Tải tệp `.vsix` ở [GitHub Releases](https://github.com/hitechcloudvn/hitechcloud-vscode/releases). Bản trên Marketplace (publisher `hitechcloud`, id `hitechcloud.hitechcloud`) sẽ có sau.
+
+## Bắt đầu
+
+1. Tạo token cá nhân ở [my.hitechcloud.vn](https://my.hitechcloud.vn) → **API & MCP**, chọn phạm vi và thời hạn.
+2. Mở Command Palette, chạy **HiTechCloud: Sign in with personal token** và dán token.
+3. Mở khung **HiTechCloud** trên Activity Bar.
+
+> **Lưu ý địa chỉ API.** Môi trường mặc định là `production` (`https://api.hitechcloud.vn`). Cho tới khi địa chỉ này mở, hãy đặt **HiTechCloud › Environment** thành `legacy` (`https://my.hitechcloud.vn/api`) hoặc đặt biến môi trường `HITECHCLOUD_API_URL`. Tiện ích sẽ đề nghị tự chuyển khi không gọi được production.
+
+## Cài đặt (settings)
+
+| Thiết lập | Mặc định | Mô tả |
+| --- | --- | --- |
+| `hitechcloud.environment` | `production` | `production` = `https://api.hitechcloud.vn`, `ote` = `https://ote.hitechcloud.vn` (sandbox), `legacy` = `https://my.hitechcloud.vn/api`. |
+| `hitechcloud.apiUrl` | trống | Ghi đè địa chỉ gốc. Thứ tự ưu tiên: thiết lập này, rồi `HITECHCLOUD_API_URL`, rồi môi trường. |
+| `hitechcloud.mcp.enabled` | `true` | Đăng ký máy chủ MCP HiTechCloud với VS Code. |
+| `hitechcloud.mcp.usePersonalToken` | `false` | Gửi token cá nhân đã lưu làm header `Authorization` cho MCP thay cho OAuth. |
+| `hitechcloud.mcp.url` | `https://mcp.hitechcloud.vn/mcp` | Địa chỉ máy chủ MCP. |
+
+Sandbox OTE dùng tài khoản demo công khai `demo@ote.hitechcloud.vn` / `ote-demo-2026` khi đã mở.
+
+## Lệnh
+
+| Lệnh | Mô tả |
+| --- | --- |
+| HiTechCloud: Sign in with personal token | Lưu token `hbuat_…`. |
+| HiTechCloud: Sign in with email/password | Đăng nhập JWT; hỏi mã 2FA khi máy chủ yêu cầu. |
+| HiTechCloud: Sign out | Xoá thông tin đăng nhập (và thu hồi phiên JWT). |
+| HiTechCloud: Refresh | Tải lại mọi khung. |
+| HiTechCloud: Call API… | Gửi yêu cầu User API bất kỳ. |
+| HiTechCloud: Add MCP server to workspace (.vscode/mcp.json) | Thêm máy chủ MCP (không bao giờ ghi token). |
+| HiTechCloud: Copy MCP config for Cursor/Claude/Windsurf | Sao chép cấu hình dán sẵn. |
+
+## MCP cho trợ lý AI
+
+Sau khi cài, máy chủ MCP **HiTechCloud** xuất hiện trong danh sách MCP của VS Code. Trong Copilot Chat (chế độ agent), khởi động máy chủ và đăng nhập HiTechCloud ID; chọn phạm vi (ví dụ `services:read`, `dns:manage`) ở màn đồng ý. Thao tác tốn tiền, phá huỷ hoặc trả bí mật cần `confirm: true`, trợ lý phải hỏi bạn trước.
+
+Cấu hình cho ứng dụng khác:
+
+```json
+{
+  "mcpServers": {
+    "hitechcloud": { "url": "https://mcp.hitechcloud.vn/mcp" }
+  }
+}
+```
+
+Xem [developers.hitechcloud.vn/ket-noi-mcp](https://developers.hitechcloud.vn/ket-noi-mcp) và [developers.hitechcloud.vn/mcp-khach-hang](https://developers.hitechcloud.vn/mcp-khach-hang).
+
+## Bảo mật
+
+* Token chỉ lưu trong SecretStorage, không ghi vào settings, tệp workspace hay log.
+* `.vscode/mcp.json` do tiện ích tạo chỉ chứa địa chỉ máy chủ; OAuth do VS Code xử lý.
+* Yêu cầu thay đổi dữ liệu (Gọi API với POST/PUT/PATCH/DELETE, thêm/xoá DNS) luôn có hộp xác nhận.
+* Client thử lại có giới hạn khi gặp `429`/`503`, tôn trọng `Retry-After`.
+
+## Dự án liên quan
+
+| Kho | Mô tả |
+| --- | --- |
+| [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk) | SDK đa ngôn ngữ và tài liệu OpenAPI của User API |
+| [hitechcloud-cli](https://github.com/hitechcloudvn/hitechcloud-cli) | Công cụ dòng lệnh `hitechcloud` |
+| [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) | Agent Skills và plugin Claude Code |
+
+## Phát triển
+
+```bash
+npm ci
+npm run lint && npm run typecheck && npm test
+npm run build
+xvfb-run -a npm run test:integration   # kiểm thử trong extension host
+npx @vscode/vsce package --no-dependencies
+```
+
+Chạy thử thật lớp client, chỉ đọc (thông tin đăng nhập lấy từ biến môi trường, không in ra):
+
+```bash
+HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api HITECHCLOUD_TOKEN=hbuat_… npm run smoke
+```
+
+## Giấy phép
+
+[MIT](LICENSE)

@@ -1,0 +1,31 @@
+{
+  "HiTechCloud User API (fetch)": {
+    "prefix": [
+      "hitechcloud-fetch",
+      "hitechcloud-api"
+    ],
+    "description": "Call the HiTechCloud User API with fetch and a personal token.",
+    "body": [
+      "// Personal token: my.hitechcloud.vn → API & MCP",
+      "const baseUrl = process.env.HITECHCLOUD_API_URL ?? '${1|https://api.hitechcloud.vn,https://my.hitechcloud.vn/api,https://ote.hitechcloud.vn|}';",
+      "const response = await fetch(`\\${baseUrl}/${2|details,service,domain,invoice,tickets,dns,balance|}`, {",
+      "  headers: { Authorization: `Bearer \\${process.env.HITECHCLOUD_TOKEN}`, Accept: 'application/json' },",
+      "});",
+      "if (!response.ok) throw new Error(`HiTechCloud API \\${response.status}`);",
+      "const data = await response.json();$0"
+    ]
+  },
+  "HiTechCloud AI Hub (OpenAI-compatible, rolling out)": {
+    "prefix": "hitechcloud-ai",
+    "description": "Chat completion through HiTechCloud AI Hub (rolling out).",
+    "body": [
+      "// HiTechCloud AI Hub — OpenAI-compatible API (rolling out). API key from ai-hub.hitechcloud.vn",
+      "const response = await fetch('https://ai-mcpgw.hitechcloud.vn/v1/chat/completions', {",
+      "  method: 'POST',",
+      "  headers: { Authorization: `Bearer \\${process.env.HITECHCLOUD_AI_KEY}`, 'Content-Type': 'application/json' },",
+      "  body: JSON.stringify({ model: '${1:model-id}', messages: [{ role: 'user', content: '${2:Hello}' }] }),",
+      "});",
+      "const completion = await response.json();$0"
+    ]
+  }
+}

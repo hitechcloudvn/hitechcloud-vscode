@@ -1,0 +1,39 @@
+{
+  "HiTechCloud User API (requests)": {
+    "prefix": [
+      "hitechcloud-requests",
+      "hitechcloud-api"
+    ],
+    "description": "Call the HiTechCloud User API with requests and a personal token.",
+    "body": [
+      "# Personal token: my.hitechcloud.vn → API & MCP",
+      "import os",
+      "import requests",
+      "",
+      "base_url = os.environ.get(\"HITECHCLOUD_API_URL\", \"${1|https://api.hitechcloud.vn,https://my.hitechcloud.vn/api,https://ote.hitechcloud.vn|}\")",
+      "response = requests.get(",
+      "    f\"{base_url}/${2|details,service,domain,invoice,tickets,dns,balance|}\",",
+      "    headers={\"Authorization\": f\"Bearer {os.environ['HITECHCLOUD_TOKEN']}\", \"Accept\": \"application/json\"},",
+      "    timeout=30,",
+      ")",
+      "response.raise_for_status()",
+      "data = response.json()$0"
+    ]
+  },
+  "HiTechCloud AI Hub (OpenAI SDK, rolling out)": {
+    "prefix": "hitechcloud-ai",
+    "description": "Use the OpenAI Python SDK with HiTechCloud AI Hub (rolling out).",
+    "body": [
+      "# HiTechCloud AI Hub — OpenAI-compatible API (rolling out). API key from ai-hub.hitechcloud.vn",
+      "import os",
+      "from openai import OpenAI",
+      "",
+      "client = OpenAI(base_url=\"https://ai-mcpgw.hitechcloud.vn/v1\", api_key=os.environ[\"HITECHCLOUD_AI_KEY\"])",
+      "completion = client.chat.completions.create(",
+      "    model=\"${1:model-id}\",",
+      "    messages=[{\"role\": \"user\", \"content\": \"${2:Hello}\"}],",
+      ")",
+      "print(completion.choices[0].message.content)$0"
+    ]
+  }
+}

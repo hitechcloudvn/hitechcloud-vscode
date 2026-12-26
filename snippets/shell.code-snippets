@@ -1,0 +1,36 @@
+{
+  "HiTechCloud User API (curl)": {
+    "prefix": [
+      "hitechcloud-curl",
+      "hitechcloud-api"
+    ],
+    "description": "Call the HiTechCloud User API with a personal token (HITECHCLOUD_TOKEN).",
+    "body": [
+      "# Personal token: my.hitechcloud.vn → API & MCP",
+      "curl -sS \"\\${HITECHCLOUD_API_URL:-${1|https://api.hitechcloud.vn,https://my.hitechcloud.vn/api,https://ote.hitechcloud.vn|}}/${2|details,service,domain,invoice,tickets,dns,balance|}\" \\",
+      "  -H \"Authorization: Bearer \\$HITECHCLOUD_TOKEN\" \\",
+      "  -H 'Accept: application/json'$0"
+    ]
+  },
+  "HiTechCloud MCP whoami (curl)": {
+    "prefix": "hitechcloud-mcp-curl",
+    "description": "Call the whoami tool on the HiTechCloud MCP server with a personal token.",
+    "body": [
+      "curl -sS https://mcp.hitechcloud.vn/mcp \\",
+      "  -H \"Authorization: Bearer \\$HITECHCLOUD_TOKEN\" \\",
+      "  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \\",
+      "  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"${1:whoami}\",\"arguments\":{}}}'$0"
+    ]
+  },
+  "HiTechCloud AI Hub chat (curl, rolling out)": {
+    "prefix": "hitechcloud-ai-curl",
+    "description": "OpenAI-compatible chat completion via HiTechCloud AI Hub (rolling out). API key from ai-hub.hitechcloud.vn.",
+    "body": [
+      "# HiTechCloud AI Hub — OpenAI-compatible API (rolling out)",
+      "curl -sS https://ai-mcpgw.hitechcloud.vn/v1/chat/completions \\",
+      "  -H \"Authorization: Bearer \\$HITECHCLOUD_AI_KEY\" \\",
+      "  -H 'Content-Type: application/json' \\",
+      "  -d '{\"model\":\"${1:model-id}\",\"messages\":[{\"role\":\"user\",\"content\":\"${2:Hello}\"}]}'$0"
+    ]
+  }
+}

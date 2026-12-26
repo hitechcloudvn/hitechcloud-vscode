@@ -38,6 +38,7 @@
     "theme": "dark"
   },
   "main": "./dist/extension.js",
+  "l10n": "./l10n",
   "activationEvents": [
     "onStartupFinished"
   ],
@@ -47,7 +48,373 @@
     },
     "virtualWorkspaces": true
   },
-  "contributes": {},
+  "contributes": {
+    "commands": [
+      {
+        "command": "hitechcloud.signIn",
+        "title": "%command.signIn%",
+        "category": "HiTechCloud",
+        "icon": "$(sign-in)"
+      },
+      {
+        "command": "hitechcloud.signInWithToken",
+        "title": "%command.signInWithToken%",
+        "category": "HiTechCloud"
+      },
+      {
+        "command": "hitechcloud.signInWithPassword",
+        "title": "%command.signInWithPassword%",
+        "category": "HiTechCloud"
+      },
+      {
+        "command": "hitechcloud.signOut",
+        "title": "%command.signOut%",
+        "category": "HiTechCloud",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "hitechcloud.refresh",
+        "title": "%command.refresh%",
+        "category": "HiTechCloud",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "hitechcloud.callApi",
+        "title": "%command.callApi%",
+        "category": "HiTechCloud",
+        "icon": "$(debug-console)"
+      },
+      {
+        "command": "hitechcloud.domain.showNameservers",
+        "title": "%command.showNameservers%",
+        "category": "HiTechCloud",
+        "icon": "$(server-environment)"
+      },
+      {
+        "command": "hitechcloud.dns.addRecord",
+        "title": "%command.addRecord%",
+        "category": "HiTechCloud",
+        "icon": "$(add)"
+      },
+      {
+        "command": "hitechcloud.dns.deleteRecord",
+        "title": "%command.deleteRecord%",
+        "category": "HiTechCloud",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "hitechcloud.mcp.addToWorkspace",
+        "title": "%command.mcpAddToWorkspace%",
+        "category": "HiTechCloud"
+      },
+      {
+        "command": "hitechcloud.mcp.copyConfig",
+        "title": "%command.mcpCopyConfig%",
+        "category": "HiTechCloud"
+      },
+      {
+        "command": "hitechcloud.openDocs",
+        "title": "%command.openDocs%",
+        "category": "HiTechCloud",
+        "icon": "$(book)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "hitechcloud",
+          "title": "HiTechCloud",
+          "icon": "media/hitechcloud.svg"
+        }
+      ]
+    },
+    "views": {
+      "hitechcloud": [
+        {
+          "id": "hitechcloud.account",
+          "name": "%view.account%",
+          "icon": "media/hitechcloud.svg"
+        },
+        {
+          "id": "hitechcloud.services",
+          "name": "%view.services%",
+          "icon": "media/hitechcloud.svg"
+        },
+        {
+          "id": "hitechcloud.domains",
+          "name": "%view.domains%",
+          "icon": "media/hitechcloud.svg"
+        },
+        {
+          "id": "hitechcloud.dns",
+          "name": "%view.dns%",
+          "icon": "media/hitechcloud.svg",
+          "visibility": "collapsed"
+        },
+        {
+          "id": "hitechcloud.invoices",
+          "name": "%view.invoices%",
+          "icon": "media/hitechcloud.svg",
+          "visibility": "collapsed"
+        },
+        {
+          "id": "hitechcloud.tickets",
+          "name": "%view.tickets%",
+          "icon": "media/hitechcloud.svg",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "hitechcloud.account",
+        "contents": "%welcome.account%",
+        "when": "!hitechcloud.signedIn"
+      },
+      {
+        "view": "hitechcloud.services",
+        "contents": "%welcome.signedOut%",
+        "when": "!hitechcloud.signedIn"
+      },
+      {
+        "view": "hitechcloud.domains",
+        "contents": "%welcome.signedOut%",
+        "when": "!hitechcloud.signedIn"
+      },
+      {
+        "view": "hitechcloud.dns",
+        "contents": "%welcome.signedOut%",
+        "when": "!hitechcloud.signedIn"
+      },
+      {
+        "view": "hitechcloud.invoices",
+        "contents": "%welcome.signedOut%",
+        "when": "!hitechcloud.signedIn"
+      },
+      {
+        "view": "hitechcloud.tickets",
+        "contents": "%welcome.signedOut%",
+        "when": "!hitechcloud.signedIn"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "hitechcloud.refresh",
+          "when": "view =~ /^hitechcloud\\./ && hitechcloud.signedIn",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hitechcloud.callApi",
+          "when": "view == hitechcloud.account && hitechcloud.signedIn",
+          "group": "navigation@2"
+        },
+        {
+          "command": "hitechcloud.signOut",
+          "when": "view == hitechcloud.account && hitechcloud.signedIn",
+          "group": "navigation@3"
+        },
+        {
+          "command": "hitechcloud.openDocs",
+          "when": "view == hitechcloud.account",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "hitechcloud.domain.showNameservers",
+          "when": "view == hitechcloud.domains && viewItem == domain",
+          "group": "inline"
+        },
+        {
+          "command": "hitechcloud.domain.showNameservers",
+          "when": "view == hitechcloud.domains && viewItem == domain",
+          "group": "1_actions"
+        },
+        {
+          "command": "hitechcloud.dns.addRecord",
+          "when": "view == hitechcloud.dns && viewItem == dnsZone",
+          "group": "inline"
+        },
+        {
+          "command": "hitechcloud.dns.addRecord",
+          "when": "view == hitechcloud.dns && viewItem == dnsZone",
+          "group": "1_actions"
+        },
+        {
+          "command": "hitechcloud.dns.deleteRecord",
+          "when": "view == hitechcloud.dns && viewItem == dnsRecord",
+          "group": "inline"
+        },
+        {
+          "command": "hitechcloud.dns.deleteRecord",
+          "when": "view == hitechcloud.dns && viewItem == dnsRecord",
+          "group": "9_danger"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "hitechcloud.domain.showNameservers",
+          "when": "false"
+        },
+        {
+          "command": "hitechcloud.dns.addRecord",
+          "when": "false"
+        },
+        {
+          "command": "hitechcloud.dns.deleteRecord",
+          "when": "false"
+        },
+        {
+          "command": "hitechcloud.signOut",
+          "when": "hitechcloud.signedIn"
+        },
+        {
+          "command": "hitechcloud.refresh",
+          "when": "hitechcloud.signedIn"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "HiTechCloud",
+      "properties": {
+        "hitechcloud.environment": {
+          "type": "string",
+          "enum": [
+            "production",
+            "ote",
+            "legacy"
+          ],
+          "enumDescriptions": [
+            "%config.environment.production%",
+            "%config.environment.ote%",
+            "%config.environment.legacy%"
+          ],
+          "default": "production",
+          "markdownDescription": "%config.environment%",
+          "scope": "application"
+        },
+        "hitechcloud.apiUrl": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.apiUrl%",
+          "scope": "application"
+        },
+        "hitechcloud.mcp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.mcp.enabled%"
+        },
+        "hitechcloud.mcp.usePersonalToken": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%config.mcp.usePersonalToken%",
+          "scope": "application"
+        },
+        "hitechcloud.mcp.url": {
+          "type": "string",
+          "default": "https://mcp.hitechcloud.vn/mcp",
+          "markdownDescription": "%config.mcp.url%",
+          "scope": "application"
+        }
+      }
+    },
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "hitechcloud.mcp",
+        "label": "HiTechCloud"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "shellscript",
+        "path": "./snippets/shell.code-snippets"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/javascript.code-snippets"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/javascript.code-snippets"
+      },
+      {
+        "language": "python",
+        "path": "./snippets/python.code-snippets"
+      },
+      {
+        "language": "go",
+        "path": "./snippets/go.code-snippets"
+      },
+      {
+        "language": "php",
+        "path": "./snippets/php.code-snippets"
+      },
+      {
+        "language": "json",
+        "path": "./snippets/json.code-snippets"
+      },
+      {
+        "language": "jsonc",
+        "path": "./snippets/json.code-snippets"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "hitechcloud.gettingStarted",
+        "title": "%walkthrough.title%",
+        "description": "%walkthrough.description%",
+        "steps": [
+          {
+            "id": "signIn",
+            "title": "%walkthrough.signIn.title%",
+            "description": "%walkthrough.signIn.description%",
+            "media": {
+              "markdown": "media/walkthrough/sign-in.md"
+            },
+            "completionEvents": [
+              "onContext:hitechcloud.signedIn"
+            ]
+          },
+          {
+            "id": "explore",
+            "title": "%walkthrough.explore.title%",
+            "description": "%walkthrough.explore.description%",
+            "media": {
+              "markdown": "media/walkthrough/explore.md"
+            },
+            "completionEvents": [
+              "onView:hitechcloud.services"
+            ]
+          },
+          {
+            "id": "mcp",
+            "title": "%walkthrough.mcp.title%",
+            "description": "%walkthrough.mcp.description%",
+            "media": {
+              "markdown": "media/walkthrough/mcp.md"
+            },
+            "completionEvents": [
+              "onCommand:hitechcloud.mcp.copyConfig",
+              "onCommand:hitechcloud.mcp.addToWorkspace"
+            ]
+          },
+          {
+            "id": "build",
+            "title": "%walkthrough.build.title%",
+            "description": "%walkthrough.build.description%",
+            "media": {
+              "markdown": "media/walkthrough/build.md"
+            },
+            "completionEvents": [
+              "onCommand:hitechcloud.callApi",
+              "onLink:https://developers.hitechcloud.vn/user-api"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "scripts": {
     "build": "node esbuild.mjs",
     "build:production": "node esbuild.mjs --production",
@@ -56,6 +423,7 @@
     "typecheck": "tsc -p .",
     "test": "vitest run",
     "test:integration": "node esbuild.integration.mjs && node out/test/runTest.js",
+    "smoke": "node scripts/smoke.mjs",
     "package": "vsce package --no-dependencies",
     "vscode:prepublish": "npm run build:production"
   },

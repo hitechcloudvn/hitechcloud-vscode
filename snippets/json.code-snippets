@@ -1,0 +1,22 @@
+{
+  "HiTechCloud MCP server (VS Code mcp.json)": {
+    "prefix": "hitechcloud-mcp-vscode",
+    "description": "HiTechCloud MCP server entry for .vscode/mcp.json (OAuth handled by VS Code).",
+    "body": [
+      "\"hitechcloud\": {",
+      "  \"type\": \"http\",",
+      "  \"url\": \"https://mcp.hitechcloud.vn/mcp\"",
+      "}$0"
+    ]
+  },
+  "HiTechCloud MCP server (Cursor/Claude/Windsurf mcpServers)": {
+    "prefix": "hitechcloud-mcp",
+    "description": "HiTechCloud MCP server entry for mcpServers-style configs.",
+    "body": [
+      "\"hitechcloud\": {",
+      "  \"url\": \"https://mcp.hitechcloud.vn/mcp\"${1:,",
+      "  \"headers\": { \"Authorization\": \"Bearer hbuat_…\" \\}}",
+      "}$0"
+    ]
+  }
+}

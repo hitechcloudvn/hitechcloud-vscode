@@ -1,0 +1,21 @@
+{
+  "HiTechCloud User API (curl)": {
+    "prefix": [
+      "hitechcloud-curl",
+      "hitechcloud-api"
+    ],
+    "description": "Call the HiTechCloud User API from PHP with a personal token.",
+    "body": [
+      "// Personal token: my.hitechcloud.vn → API & MCP",
+      "\\$baseUrl = getenv('HITECHCLOUD_API_URL') ?: '${1|https://api.hitechcloud.vn,https://my.hitechcloud.vn/api,https://ote.hitechcloud.vn|}';",
+      "\\$ch = curl_init(\\$baseUrl . '/${2|details,service,domain,invoice,tickets,dns,balance|}');",
+      "curl_setopt_array(\\$ch, [",
+      "    CURLOPT_RETURNTRANSFER => true,",
+      "    CURLOPT_TIMEOUT => 30,",
+      "    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . getenv('HITECHCLOUD_TOKEN'), 'Accept: application/json'],",
+      "]);",
+      "\\$data = json_decode((string) curl_exec(\\$ch), true, 512, JSON_THROW_ON_ERROR);",
+      "curl_close(\\$ch);$0"
+    ]
+  }
+}

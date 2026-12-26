@@ -1,0 +1,31 @@
+{
+  "HiTechCloud User API (net/http)": {
+    "prefix": [
+      "hitechcloud-http",
+      "hitechcloud-api"
+    ],
+    "description": "Call the HiTechCloud User API with net/http and a personal token.",
+    "body": [
+      "// Personal token: my.hitechcloud.vn → API & MCP",
+      "baseURL := os.Getenv(\"HITECHCLOUD_API_URL\")",
+      "if baseURL == \"\" {",
+      "\tbaseURL = \"${1|https://api.hitechcloud.vn,https://my.hitechcloud.vn/api,https://ote.hitechcloud.vn|}\"",
+      "}",
+      "req, err := http.NewRequestWithContext(ctx, http.MethodGet, baseURL+\"/${2|details,service,domain,invoice,tickets,dns,balance|}\", nil)",
+      "if err != nil {",
+      "\treturn err",
+      "}",
+      "req.Header.Set(\"Authorization\", \"Bearer \"+os.Getenv(\"HITECHCLOUD_TOKEN\"))",
+      "req.Header.Set(\"Accept\", \"application/json\")",
+      "resp, err := http.DefaultClient.Do(req)",
+      "if err != nil {",
+      "\treturn err",
+      "}",
+      "defer resp.Body.Close()",
+      "var data map[string]any",
+      "if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {",
+      "\treturn err",
+      "}$0"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ENVIRONMENTS, buildUrl, resolveBaseUrl } from '../../src/api';
+import { ENVIRONMENTS, buildUrl, parseRetryAfter, resolveBaseUrl } from '../../src/api';
 
 describe('resolveBaseUrl', () => {
   it('defaults to production', () => {
@@ -33,5 +33,19 @@ describe('buildUrl', () => {
 
   it('does not strip paths that merely start with "api"', () => {
     expect(buildUrl('https://api.hitechcloud.vn', '/apikeys')).toBe('https://api.hitechcloud.vn/apikeys');
+  });
+});
+
+describe('parseRetryAfter', () => {
+  it('parses seconds and HTTP dates', () => {
+    expect(parseRetryAfter('3')).toBe(3000);
+    expect(parseRetryAfter('0.5')).toBe(500);
+    const now = Date.parse('2026-12-27T00:00:00Z');
+    expect(parseRetryAfter('Sun, 27 Dec 2026 00:00:10 GMT', now)).toBe(10_000);
+  });
+
+  it('ignores invalid values', () => {
+    expect(parseRetryAfter(null)).toBeUndefined();
+    expect(parseRetryAfter('soon')).toBeUndefined();
   });
 });

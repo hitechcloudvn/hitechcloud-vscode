@@ -26,6 +26,26 @@ code --install-extension hitechcloud-0.1.0.vsix
 
 Tải tệp `.vsix` ở [GitHub Releases](https://github.com/hitechcloudvn/hitechcloud-vscode/releases). Bản trên Marketplace (publisher `hitechcloud`, id `hitechcloud.hitechcloud`) sẽ có sau.
 
+### Cursor, Devin Desktop (Windsurf), VSCodium, Kiro và các trình soạn thảo tương thích VS Code
+
+Cùng một tệp `.vsix` chạy được trên trình soạn thảo dựa trên VS Code 1.101 trở lên. Các trình này cài tiện ích từ
+[Open VSX](https://open-vsx.org) thay vì Visual Studio Marketplace; mục `hitechcloud.hitechcloud` sẽ có ở đó khi bản
+phát hành đầu tiên được đăng bằng token Open VSX. Trong lúc chờ, cài `.vsix` từ
+[GitHub Releases](https://github.com/hitechcloudvn/hitechcloud-vscode/releases):
+
+| Trình soạn thảo | Cài `.vsix` |
+|---|---|
+| Cursor (Grok Build) | Khung Extensions → `…` → **Install from VSIX…**, hoặc `cursor --install-extension hitechcloud-0.1.0.vsix` |
+| Devin Desktop (trước là Windsurf) | Khung Extensions → `…` → **Install from VSIX…** (bản Windsurf cũ: `windsurf --install-extension hitechcloud-0.1.0.vsix`) |
+| VSCodium | `codium --install-extension hitechcloud-0.1.0.vsix` |
+| Kiro | Khung Extensions → `…` → **Install from VSIX…** |
+
+Các khung xem, đăng nhập và **Call API** hoạt động như nhau. Việc tự đăng ký MCP dùng một API của VS Code mà bản fork
+có thể chưa có; khi đó tiện ích tự bỏ qua. Hãy thêm máy chủ vào cấu hình MCP của chính trình soạn thảo: chạy
+**HiTechCloud: Copy MCP config for Cursor/Claude/Windsurf**, hoặc dùng plugin riêng
+[hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor) và
+[hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf).
+
 ## Bắt đầu
 
 1. Tạo token cá nhân ở [my.hitechcloud.vn](https://my.hitechcloud.vn) → **API & MCP**, chọn phạm vi và thời hạn.

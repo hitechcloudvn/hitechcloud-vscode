@@ -9,7 +9,7 @@
       "// Personal token: my.hitechcloud.vn → API & MCP",
       "baseURL := os.Getenv(\"HITECHCLOUD_API_URL\")",
       "if baseURL == \"\" {",
-      "\tbaseURL = \"${1|https://api.hitechcloud.vn,https://my.hitechcloud.vn/api,https://ote.hitechcloud.vn|}\"",
+      "\tbaseURL = \"${1|https://api.hitechcloud.vn/api,https://ote.hitechcloud.vn/api|}\"",
       "}",
       "req, err := http.NewRequestWithContext(ctx, http.MethodGet, baseURL+\"/${2|details,service,domain,invoice,tickets,dns,balance|}\", nil)",
       "if err != nil {",

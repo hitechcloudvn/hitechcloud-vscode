@@ -32,13 +32,13 @@ Download the `.vsix` from [GitHub Releases](https://github.com/hitechcloudvn/hit
 2. Run **HiTechCloud: Sign in with personal token** from the Command Palette and paste the token.
 3. Open the **HiTechCloud** view in the Activity Bar.
 
-> **Endpoint note.** The default environment is `production` (`https://api.hitechcloud.vn`). Until that host opens, set **HiTechCloud › Environment** to `legacy` (`https://my.hitechcloud.vn/api`) or set the `HITECHCLOUD_API_URL` environment variable. The extension offers to switch automatically when production is unreachable.
+> **Endpoint note.** The default environment is `production` (`https://api.hitechcloud.vn/api`); `ote` (`https://ote.hitechcloud.vn/api`) is a sandbox with sample data. The old `https://my.hitechcloud.vn/api` address is closed to external callers and redirects (308) to production; `legacy` is kept as an alias of `production`.
 
 ## Settings
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `hitechcloud.environment` | `production` | `production` = `https://api.hitechcloud.vn`, `ote` = `https://ote.hitechcloud.vn` (sandbox), `legacy` = `https://my.hitechcloud.vn/api`. |
+| `hitechcloud.environment` | `production` | `production` = `https://api.hitechcloud.vn/api`, `ote` = `https://ote.hitechcloud.vn/api` (sandbox), `legacy` = `https://api.hitechcloud.vn/api`. |
 | `hitechcloud.apiUrl` | empty | Overrides the base URL. Precedence: this setting, then `HITECHCLOUD_API_URL`, then the environment. |
 | `hitechcloud.mcp.enabled` | `true` | Register the HiTechCloud MCP server with VS Code. |
 | `hitechcloud.mcp.usePersonalToken` | `false` | Send the stored personal token as the MCP `Authorization` header instead of OAuth. |
@@ -104,7 +104,7 @@ Press `F5` in VS Code with this folder open to launch an Extension Development H
 Live read-only smoke test of the API client (credentials from the environment, never printed):
 
 ```bash
-HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api HITECHCLOUD_TOKEN=hbuat_… npm run smoke
+HITECHCLOUD_API_URL=https://api.hitechcloud.vn/api HITECHCLOUD_TOKEN=hbuat_… npm run smoke
 ```
 
 ## License

@@ -10,7 +10,7 @@
       "import os",
       "import requests",
       "",
-      "base_url = os.environ.get(\"HITECHCLOUD_API_URL\", \"${1|https://api.hitechcloud.vn,https://my.hitechcloud.vn/api,https://ote.hitechcloud.vn|}\")",
+      "base_url = os.environ.get(\"HITECHCLOUD_API_URL\", \"${1|https://api.hitechcloud.vn/api,https://ote.hitechcloud.vn/api|}\")",
       "response = requests.get(",
       "    f\"{base_url}/${2|details,service,domain,invoice,tickets,dns,balance|}\",",
       "    headers={\"Authorization\": f\"Bearer {os.environ['HITECHCLOUD_TOKEN']}\", \"Accept\": \"application/json\"},",

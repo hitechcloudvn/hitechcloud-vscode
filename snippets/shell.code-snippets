@@ -7,7 +7,7 @@
     "description": "Call the HiTechCloud User API with a personal token (HITECHCLOUD_TOKEN).",
     "body": [
       "# Personal token: my.hitechcloud.vn → API & MCP",
-      "curl -sS \"\\${HITECHCLOUD_API_URL:-${1|https://api.hitechcloud.vn,https://my.hitechcloud.vn/api,https://ote.hitechcloud.vn|}}/${2|details,service,domain,invoice,tickets,dns,balance|}\" \\",
+      "curl -sS \"\\${HITECHCLOUD_API_URL:-${1|https://api.hitechcloud.vn/api,https://ote.hitechcloud.vn/api|}}/${2|details,service,domain,invoice,tickets,dns,balance|}\" \\",
       "  -H \"Authorization: Bearer \\$HITECHCLOUD_TOKEN\" \\",
       "  -H 'Accept: application/json'$0"
     ]

@@ -95,12 +95,9 @@
   "The token cannot be empty.": "Token không được để trống.",
   "The value cannot be empty.": "Giá trị không được để trống.",
   "The verification code was not accepted.": "Mã xác minh không được chấp nhận.",
-  "Tip: until api.hitechcloud.vn is open, set \"hitechcloud.environment\" to \"legacy\".": "Mẹo: cho tới khi api.hitechcloud.vn mở, đặt \"hitechcloud.environment\" thành \"legacy\".",
   "Two-factor authentication": "Xác thực hai lớp",
-  "Use my.hitechcloud.vn/api": "Dùng my.hitechcloud.vn/api",
   "You are not signed in to HiTechCloud.": "Bạn chưa đăng nhập HiTechCloud.",
   "terminal command": "lệnh terminal",
-  "{0} If api.hitechcloud.vn is not open yet, switch the environment to \"legacy\".": "{0} Nếu api.hitechcloud.vn chưa mở, hãy chuyển môi trường sang \"legacy\".",
   "{0} {1} may change data in your HiTechCloud account. Continue?": "{0} {1} có thể thay đổi dữ liệu trong tài khoản HiTechCloud của bạn. Tiếp tục?",
   "{0} {1}…": "{0} {1}…"
 }

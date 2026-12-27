@@ -3,21 +3,21 @@ import { ENVIRONMENTS, buildUrl, parseRetryAfter, resolveBaseUrl } from '../../s
 
 describe('resolveBaseUrl', () => {
   it('defaults to production', () => {
-    expect(resolveBaseUrl({})).toBe('https://api.hitechcloud.vn');
+    expect(resolveBaseUrl({})).toBe('https://api.hitechcloud.vn/api');
     expect(resolveBaseUrl({ environment: 'unknown' })).toBe(ENVIRONMENTS.production);
   });
 
   it('maps named environments', () => {
-    expect(resolveBaseUrl({ environment: 'ote' })).toBe('https://ote.hitechcloud.vn');
-    expect(resolveBaseUrl({ environment: 'legacy' })).toBe('https://my.hitechcloud.vn/api');
+    expect(resolveBaseUrl({ environment: 'ote' })).toBe('https://ote.hitechcloud.vn/api');
+    expect(resolveBaseUrl({ environment: 'legacy' })).toBe('https://api.hitechcloud.vn/api');
   });
 
   it('prefers override, then HITECHCLOUD_API_URL, and trims trailing slashes', () => {
     expect(resolveBaseUrl({ override: 'https://example.test/api/', envVar: 'https://other.test', environment: 'ote' })).toBe(
       'https://example.test/api',
     );
-    expect(resolveBaseUrl({ override: '  ', envVar: 'https://my.hitechcloud.vn/api/', environment: 'ote' })).toBe(
-      'https://my.hitechcloud.vn/api',
+    expect(resolveBaseUrl({ override: '  ', envVar: 'https://api.hitechcloud.vn/api/', environment: 'ote' })).toBe(
+      'https://api.hitechcloud.vn/api',
     );
   });
 
@@ -28,11 +28,11 @@ describe('resolveBaseUrl', () => {
 
 describe('buildUrl', () => {
   it('adds a leading slash and keeps nested paths', () => {
-    expect(buildUrl('https://api.hitechcloud.vn', 'service/1/dns')).toBe('https://api.hitechcloud.vn/service/1/dns');
+    expect(buildUrl('https://api.hitechcloud.vn/api', 'service/1/dns')).toBe('https://api.hitechcloud.vn/api/service/1/dns');
   });
 
   it('does not strip paths that merely start with "api"', () => {
-    expect(buildUrl('https://api.hitechcloud.vn', '/apikeys')).toBe('https://api.hitechcloud.vn/apikeys');
+    expect(buildUrl('https://api.hitechcloud.vn/api', '/apikeys')).toBe('https://api.hitechcloud.vn/api/apikeys');
   });
 });
 

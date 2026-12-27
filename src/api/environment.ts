@@ -1,8 +1,8 @@
 /** Named API environments. The User API paths are identical on every base URL. */
 export const ENVIRONMENTS = {
-  production: 'https://api.hitechcloud.vn',
-  ote: 'https://ote.hitechcloud.vn',
-  legacy: 'https://my.hitechcloud.vn/api',
+  production: 'https://api.hitechcloud.vn/api',
+  ote: 'https://ote.hitechcloud.vn/api',
+  legacy: 'https://api.hitechcloud.vn/api',
 } as const;
 
 export type EnvironmentName = keyof typeof ENVIRONMENTS;

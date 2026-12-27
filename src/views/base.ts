@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import type { HiTechCloudClient } from '../api';
 import type { Session } from '../session';
-import { describeError, suggestsLegacyEndpoint } from '../ui/errors';
+import { describeError } from '../ui/errors';
 
 /** Tree node used by every HiTechCloud view. */
 export class Node extends vscode.TreeItem {
@@ -63,7 +63,7 @@ export abstract class ApiTreeProvider implements vscode.TreeDataProvider<Node>, 
       const nodes = element ? await this.loadChildren(element, this.session.client) : await this.loadRoot(this.session.client);
       return nodes.length > 0 ? nodes : [new Node(this.emptyLabel(), { icon: 'info' })];
     } catch (error) {
-      return [errorNode(error, this.session.baseUrl)];
+      return [errorNode(error)];
     }
   }
 
@@ -83,19 +83,13 @@ export abstract class ApiTreeProvider implements vscode.TreeDataProvider<Node>, 
   }
 }
 
-export function errorNode(error: unknown, baseUrl: string): Node {
+export function errorNode(error: unknown): Node {
   const message = describeError(error);
-  const legacy = suggestsLegacyEndpoint(error, baseUrl);
-  const tooltip = new vscode.MarkdownString(
-    legacy ? `${message}\n\n${vscode.l10n.t('Tip: until api.hitechcloud.vn is open, set "hitechcloud.environment" to "legacy".')}` : message,
-  );
   return new Node(message, {
     icon: 'error',
-    tooltip,
+    tooltip: new vscode.MarkdownString(message),
     contextValue: 'error',
-    command: legacy
-      ? { command: 'workbench.action.openSettings', title: vscode.l10n.t('Open settings'), arguments: ['hitechcloud.environment'] }
-      : { command: 'hitechcloud.refresh', title: vscode.l10n.t('Refresh') },
+    command: { command: 'hitechcloud.refresh', title: vscode.l10n.t('Refresh') },
   });
 }
 

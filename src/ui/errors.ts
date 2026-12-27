@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { ApiError, ENVIRONMENTS, NetworkError } from '../api';
+import { ApiError, NetworkError } from '../api';
 
 /** Short, user-facing description. Never includes tokens or request bodies. */
 export function describeError(error: unknown): string {
@@ -25,27 +25,8 @@ export function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-/** Whether the error suggests the production endpoint is not reachable yet. */
-export function suggestsLegacyEndpoint(error: unknown, baseUrl: string): boolean {
-  if (baseUrl !== ENVIRONMENTS.production) {
-    return false;
-  }
-  return (error instanceof ApiError && error.isNotFound) || error instanceof NetworkError;
-}
-
-export async function showError(error: unknown, baseUrl: string): Promise<void> {
+export async function showError(error: unknown): Promise<void> {
   const message = describeError(error);
-  if (suggestsLegacyEndpoint(error, baseUrl)) {
-    const useLegacy = vscode.l10n.t('Use my.hitechcloud.vn/api');
-    const choice = await vscode.window.showErrorMessage(
-      vscode.l10n.t('{0} If api.hitechcloud.vn is not open yet, switch the environment to "legacy".', message),
-      useLegacy,
-    );
-    if (choice === useLegacy) {
-      await vscode.workspace.getConfiguration('hitechcloud').update('environment', 'legacy', vscode.ConfigurationTarget.Global);
-    }
-    return;
-  }
   if (error instanceof ApiError && error.isUnauthorized) {
     const signIn = vscode.l10n.t('Sign in');
     if ((await vscode.window.showErrorMessage(message, signIn)) === signIn) {

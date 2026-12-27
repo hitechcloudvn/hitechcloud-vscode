@@ -42,7 +42,7 @@ async function showNameservers(session: Session, node: Node | undefined): Promis
       await vscode.env.clipboard.writeText(nameservers.join('\n'));
     }
   } catch (error) {
-    await showError(error, session.baseUrl);
+    await showError(error);
   }
 }
 
@@ -95,7 +95,7 @@ async function addRecord(session: Session, node: Node | undefined): Promise<bool
     await vscode.window.showInformationMessage(vscode.l10n.t('DNS record added.'));
     return true;
   } catch (error) {
-    await showError(error, session.baseUrl);
+    await showError(error);
     return false;
   }
 }
@@ -121,7 +121,7 @@ async function deleteRecord(session: Session, node: Node | undefined): Promise<b
     await vscode.window.showInformationMessage(vscode.l10n.t('DNS record deleted.'));
     return true;
   } catch (error) {
-    await showError(error, session.baseUrl);
+    await showError(error);
     return false;
   }
 }

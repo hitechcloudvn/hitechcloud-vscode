@@ -97,7 +97,7 @@ async function signInWithPassword(session: Session): Promise<void> {
       await vscode.window.showErrorMessage(vscode.l10n.t('Sign-in failed: {0}', error.message));
       return;
     }
-    await showError(error, session.baseUrl);
+    await showError(error);
   }
 }
 

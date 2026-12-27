@@ -36,3 +36,19 @@ jobs:
           name: hitechcloud-vsix
           path: hitechcloud.vsix
           if-no-files-found: error
+      - name: Open VSX and VS Code fork compatibility
+        run: node scripts/check-openvsx.mjs hitechcloud.vsix
+
+  open-vsx-token:
+    name: Open VSX token (only when OVSX_PAT is configured)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    env:
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - name: Verify publisher token for namespace hitechcloud
+        if: env.OVSX_PAT != ''
+        run: npx --yes ovsx@1.5.0 verify-pat hitechcloud --pat "$OVSX_PAT"
+      - name: Token not configured
+        if: env.OVSX_PAT == ''
+        run: echo "::notice::OVSX_PAT is not configured; Open VSX publishing will be skipped on release."

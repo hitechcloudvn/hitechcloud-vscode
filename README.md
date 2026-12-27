@@ -12,7 +12,7 @@ Manage your HiTechCloud account without leaving the editor: browse services, dom
 | Activity Bar | **Account** (name, email, credit), **Services**, **Domains** (inline “Show nameservers”), **DNS** (zones and records; add/delete with confirmation), **Invoices** and **Support tickets** (open on my.hitechcloud.vn). |
 | Call API… | Pick a method and path, enter a JSON body, and see the response in a JSON editor. Write requests ask for confirmation. |
 | MCP | Registers `https://mcp.hitechcloud.vn/mcp` with VS Code through the official `mcpServerDefinitionProviders` contribution. VS Code handles OAuth 2.1; optionally send your personal token instead. Commands to add the server to `.vscode/mcp.json` or copy a config for Cursor, Claude and Windsurf. |
-| Snippets | `hitechcloud-…` snippets for curl, fetch (JS/TS), Python, Go, PHP, MCP JSON configs and HiTechCloud AI Hub (OpenAI-compatible, rolling out). |
+| Snippets | `hitechcloud-…` snippets for curl, fetch (JS/TS), Python, Go, PHP, MCP JSON configs and HiTechCloud AI Gateway (OpenAI-compatible, `https://ai-hub.hitechcloud.vn/gateway/v1`). |
 | Walkthrough | **Get started with HiTechCloud** in the Welcome page. |
 | Languages | English and Vietnamese (follows the VS Code display language). |
 

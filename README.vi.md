@@ -12,7 +12,7 @@ Quản lý tài khoản HiTechCloud ngay trong trình soạn thảo: xem dịch 
 | Activity Bar | **Tài khoản** (tên, email, tín dụng), **Dịch vụ**, **Tên miền** (nút “Xem nameserver”), **DNS** (vùng và bản ghi; thêm/xoá có hộp xác nhận), **Hoá đơn** và **Phiếu hỗ trợ** (mở trên my.hitechcloud.vn). |
 | Gọi API… | Chọn phương thức, đường dẫn, nhập JSON, xem kết quả trong trình soạn thảo JSON. Yêu cầu ghi luôn hỏi xác nhận. |
 | MCP | Đăng ký `https://mcp.hitechcloud.vn/mcp` với VS Code bằng contribution chính thức `mcpServerDefinitionProviders`. VS Code tự xử lý OAuth 2.1; tuỳ chọn gửi token cá nhân thay thế. Có lệnh thêm vào `.vscode/mcp.json` và sao chép cấu hình cho Cursor, Claude, Windsurf. |
-| Snippet | `hitechcloud-…` cho curl, fetch (JS/TS), Python, Go, PHP, cấu hình MCP JSON và HiTechCloud AI Hub (kiểu OpenAI, đang triển khai). |
+| Snippet | `hitechcloud-…` cho curl, fetch (JS/TS), Python, Go, PHP, cấu hình MCP JSON và HiTechCloud AI Gateway (kiểu OpenAI, `https://ai-hub.hitechcloud.vn/gateway/v1`). |
 | Walkthrough | **Bắt đầu với HiTechCloud** trong trang Welcome. |
 | Ngôn ngữ | Tiếng Anh và tiếng Việt (theo ngôn ngữ hiển thị của VS Code). |
 

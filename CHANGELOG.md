@@ -2,6 +2,12 @@
 
 All notable changes to this extension are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+* AI Hub snippets and `AI_HUB_API_URL` now use the AI Gateway at `https://ai-hub.hitechcloud.vn/gateway/v1` (the old `ai-mcpgw.hitechcloud.vn` host is retired); the key variable is `HITECHCLOUD_AI_API_KEY`, matching the HiTechCloud Agent Skills.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added

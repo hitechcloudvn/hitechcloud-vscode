@@ -45,9 +45,14 @@ jobs:
       - name: Publish to Visual Studio Marketplace
         if: env.VSCE_PAT != ''
         run: npx @vscode/vsce publish --no-dependencies --packagePath "$VSIX"
+      - name: Open VSX and VS Code fork compatibility
+        run: node scripts/check-openvsx.mjs "$VSIX"
       - name: Publish to Open VSX
         if: env.OVSX_PAT != ''
-        run: npx --yes ovsx@1.5.0 publish "$VSIX" --pat "$OVSX_PAT"
+        run: |
+          # First release only: the namespace must exist; ignore "already exists".
+          npx --yes ovsx@1.5.0 create-namespace hitechcloud --pat "$OVSX_PAT" || true
+          npx --yes ovsx@1.5.0 publish "$VSIX" --pat "$OVSX_PAT"
       - name: Marketplace secrets missing
         if: env.VSCE_PAT == '' || env.OVSX_PAT == ''
         run: echo "::notice::VSCE_PAT and/or OVSX_PAT not configured; skipped marketplace publishing."

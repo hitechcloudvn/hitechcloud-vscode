@@ -14,7 +14,7 @@ export const PORTAL_URL = 'https://my.hitechcloud.vn';
 
 export const MCP_URL = 'https://mcp.hitechcloud.vn/mcp';
 
-export const AI_HUB_API_URL = 'https://ai-mcpgw.hitechcloud.vn/v1';
+export const AI_HUB_API_URL = 'https://ai-hub.hitechcloud.vn/gateway/v1';
 
 export function isEnvironmentName(value: unknown): value is EnvironmentName {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(ENVIRONMENTS, value);

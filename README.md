@@ -12,7 +12,7 @@ Manage your HiTechCloud account without leaving the editor: browse services, dom
 | Activity Bar | **Account** (name, email, credit), **Services**, **Domains** (inline “Show nameservers”), **DNS** (zones and records; add/delete with confirmation), **Invoices** and **Support tickets** (open on my.hitechcloud.vn). |
 | Call API… | Pick a method and path, enter a JSON body, and see the response in a JSON editor. Write requests ask for confirmation. |
 | MCP | Registers `https://mcp.hitechcloud.vn/mcp` with VS Code through the official `mcpServerDefinitionProviders` contribution. VS Code handles OAuth 2.1; optionally send your personal token instead. Commands to add the server to `.vscode/mcp.json` or copy a config for Cursor, Claude and Windsurf. |
-| Snippets | `hitechcloud-…` snippets for curl, fetch (JS/TS), Python, Go, PHP, MCP JSON configs and HiTechCloud AI Hub (OpenAI-compatible, rolling out). |
+| Snippets | `hitechcloud-…` snippets for curl, fetch (JS/TS), Python, Go, PHP, MCP JSON configs and HiTechCloud AI Gateway (OpenAI-compatible, `https://ai-hub.hitechcloud.vn/gateway/v1`). |
 | Walkthrough | **Get started with HiTechCloud** in the Welcome page. |
 | Languages | English and Vietnamese (follows the VS Code display language). |
 
@@ -25,6 +25,26 @@ code --install-extension hitechcloud-0.1.0.vsix
 ```
 
 Download the `.vsix` from [GitHub Releases](https://github.com/hitechcloudvn/hitechcloud-vscode/releases). Marketplace listings (publisher `hitechcloud`, id `hitechcloud.hitechcloud`) will follow.
+
+### Cursor, Devin Desktop (Windsurf), VSCodium, Kiro and other VS Code-compatible editors
+
+The same `.vsix` works in editors built on VS Code 1.101 or newer. These editors install extensions from
+[Open VSX](https://open-vsx.org) rather than the Visual Studio Marketplace; the listing
+`hitechcloud.hitechcloud` appears there once the first release is published with an Open VSX token. Until
+then, install the `.vsix` from [GitHub Releases](https://github.com/hitechcloudvn/hitechcloud-vscode/releases):
+
+| Editor | Install the `.vsix` |
+|---|---|
+| Cursor (Grok Build) | Extensions view → `…` → **Install from VSIX…**, or `cursor --install-extension hitechcloud-0.1.0.vsix` |
+| Devin Desktop (formerly Windsurf) | Extensions view → `…` → **Install from VSIX…** (older Windsurf builds: `windsurf --install-extension hitechcloud-0.1.0.vsix`) |
+| VSCodium | `codium --install-extension hitechcloud-0.1.0.vsix` |
+| Kiro | Extensions view → `…` → **Install from VSIX…** |
+
+The views, sign-in and **Call API** work the same everywhere. The automatic MCP registration uses a
+VS Code API that forks may not implement; in that case the extension skips it silently. Add the server to
+the editor's own MCP settings instead: run **HiTechCloud: Copy MCP config for Cursor/Claude/Windsurf**, or use
+the dedicated plugins [hitechcloud-cursor](https://github.com/hitechcloudvn/hitechcloud-cursor) and
+[hitechcloud-windsurf](https://github.com/hitechcloudvn/hitechcloud-windsurf).
 
 ## Getting started
 

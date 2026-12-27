@@ -4,6 +4,15 @@ All notable changes to this extension are documented here. The format follows [K
 
 ## [Unreleased]
 
+### Added
+
+* Open VSX readiness: `scripts/check-openvsx.mjs` checks the packaged `.vsix` (metadata, licence, `engines.vscode` floor, no proposed APIs) in CI and before release; the release creates the `hitechcloud` namespace on first publish. Publishing still runs only when `OVSX_PAT` is configured.
+* README: installing in Cursor (Grok Build), Devin Desktop (Windsurf), VSCodium and Kiro.
+
+### Changed
+
+* AI Hub snippets and `AI_HUB_API_URL` now use the AI Gateway at `https://ai-hub.hitechcloud.vn/gateway/v1` (the old `ai-mcpgw.hitechcloud.vn` host is retired); the key variable is `HITECHCLOUD_AI_API_KEY`, matching the HiTechCloud Agent Skills.
+
 ### Fixed
 
 * Environments now resolve to `https://api.hitechcloud.vn/api` (`production`) and `https://ote.hitechcloud.vn/api` (`ote`); the public gateway serves the User API under `/api/`, so the previous URLs returned 404. `legacy` is now an alias of `production` (`https://my.hitechcloud.vn/api` redirects 308 for external callers).

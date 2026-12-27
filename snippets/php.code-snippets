@@ -7,7 +7,7 @@
     "description": "Call the HiTechCloud User API from PHP with a personal token.",
     "body": [
       "// Personal token: my.hitechcloud.vn → API & MCP",
-      "\\$baseUrl = getenv('HITECHCLOUD_API_URL') ?: '${1|https://api.hitechcloud.vn,https://my.hitechcloud.vn/api,https://ote.hitechcloud.vn|}';",
+      "\\$baseUrl = getenv('HITECHCLOUD_API_URL') ?: '${1|https://api.hitechcloud.vn/api,https://ote.hitechcloud.vn/api|}';",
       "\\$ch = curl_init(\\$baseUrl . '/${2|details,service,domain,invoice,tickets,dns,balance|}');",
       "curl_setopt_array(\\$ch, [",
       "    CURLOPT_RETURNTRANSFER => true,",

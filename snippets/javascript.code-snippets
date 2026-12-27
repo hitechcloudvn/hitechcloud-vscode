@@ -7,7 +7,7 @@
     "description": "Call the HiTechCloud User API with fetch and a personal token.",
     "body": [
       "// Personal token: my.hitechcloud.vn → API & MCP",
-      "const baseUrl = process.env.HITECHCLOUD_API_URL ?? '${1|https://api.hitechcloud.vn,https://my.hitechcloud.vn/api,https://ote.hitechcloud.vn|}';",
+      "const baseUrl = process.env.HITECHCLOUD_API_URL ?? '${1|https://api.hitechcloud.vn/api,https://ote.hitechcloud.vn/api|}';",
       "const response = await fetch(`\\${baseUrl}/${2|details,service,domain,invoice,tickets,dns,balance|}`, {",
       "  headers: { Authorization: `Bearer \\${process.env.HITECHCLOUD_TOKEN}`, Accept: 'application/json' },",
       "});",

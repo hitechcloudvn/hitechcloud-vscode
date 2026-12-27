@@ -13,6 +13,11 @@ All notable changes to this extension are documented here. The format follows [K
 
 * AI Hub snippets and `AI_HUB_API_URL` now use the AI Gateway at `https://ai-hub.hitechcloud.vn/gateway/v1` (the old `ai-mcpgw.hitechcloud.vn` host is retired); the key variable is `HITECHCLOUD_AI_API_KEY`, matching the HiTechCloud Agent Skills.
 
+### Fixed
+
+* Environments now resolve to `https://api.hitechcloud.vn/api` (`production`) and `https://ote.hitechcloud.vn/api` (`ote`); the public gateway serves the User API under `/api/`, so the previous URLs returned 404. `legacy` is now an alias of `production` (`https://my.hitechcloud.vn/api` redirects 308 for external callers).
+* Removed the "switch to legacy" prompt and the temporary `my.hitechcloud.vn/api` notes; snippets offer the production and OTE URLs.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added

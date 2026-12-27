@@ -1,6 +1,6 @@
 // Live, read-only smoke test of the API client against a real account.
 // Credentials come from the environment only and are never printed:
-//   HITECHCLOUD_API_URL   base URL (default https://api.hitechcloud.vn)
+//   HITECHCLOUD_API_URL   base URL (default https://api.hitechcloud.vn/api)
 //   HITECHCLOUD_TOKEN     personal token, or
 //   HITECHCLOUD_USERNAME / HITECHCLOUD_PASSWORD for email/password sign-in.
 // Output: one line per endpoint with the HTTP outcome and the number of records.

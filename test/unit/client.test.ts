@@ -34,7 +34,7 @@ function header(call: Call | undefined, name: string): string | undefined {
 function makeClient(fetch: FetchLike, extra: Partial<ConstructorParameters<typeof HiTechCloudClient>[0]> = {}) {
   const sleep = vi.fn((ms: number) => (ms >= 0 ? Promise.resolve() : Promise.reject(new Error('negative delay'))));
   const client = new HiTechCloudClient({
-    baseUrl: 'https://my.hitechcloud.vn/api/',
+    baseUrl: 'https://api.hitechcloud.vn/api/',
     credentials: { kind: 'pat', token: 'hbuat_test' },
     fetch,
     sleep,
@@ -50,8 +50,8 @@ describe('HiTechCloudClient URLs and headers', () => {
     const { client } = makeClient(fetch);
     await client.get('/details');
     await client.get('/api/tickets', { page: 2, per_page: undefined });
-    expect(calls[0]?.url).toBe('https://my.hitechcloud.vn/api/details');
-    expect(calls[1]?.url).toBe('https://my.hitechcloud.vn/api/tickets?page=2');
+    expect(calls[0]?.url).toBe('https://api.hitechcloud.vn/api/details');
+    expect(calls[1]?.url).toBe('https://api.hitechcloud.vn/api/tickets?page=2');
   });
 
   it('sends the bearer token, user agent and JSON body', async () => {
@@ -172,7 +172,7 @@ describe('JWT login and refresh', () => {
     const onCredentialsChanged = vi.fn();
     const { client } = makeClient(fetch, { credentials: { kind: 'jwt', token: 'jwt-old', refresh: 'r-old' }, onCredentialsChanged });
     await expect(client.get('/service')).resolves.toEqual({ services: [] });
-    expect(calls[1]?.url).toBe('https://my.hitechcloud.vn/api/token?refresh_token=r-old');
+    expect(calls[1]?.url).toBe('https://api.hitechcloud.vn/api/token?refresh_token=r-old');
     expect(header(calls[1], 'Authorization')).toBeUndefined();
     expect(header(calls[2], 'Authorization')).toBe('Bearer jwt-new');
     expect(onCredentialsChanged).toHaveBeenCalledWith({ kind: 'jwt', token: 'jwt-new', refresh: 'r-new' });

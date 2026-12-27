@@ -52,13 +52,13 @@ có thể chưa có; khi đó tiện ích tự bỏ qua. Hãy thêm máy chủ v
 2. Mở Command Palette, chạy **HiTechCloud: Sign in with personal token** và dán token.
 3. Mở khung **HiTechCloud** trên Activity Bar.
 
-> **Lưu ý địa chỉ API.** Môi trường mặc định là `production` (`https://api.hitechcloud.vn`). Cho tới khi địa chỉ này mở, hãy đặt **HiTechCloud › Environment** thành `legacy` (`https://my.hitechcloud.vn/api`) hoặc đặt biến môi trường `HITECHCLOUD_API_URL`. Tiện ích sẽ đề nghị tự chuyển khi không gọi được production.
+> **Lưu ý địa chỉ API.** Môi trường mặc định là `production` (`https://api.hitechcloud.vn/api`); `ote` (`https://ote.hitechcloud.vn/api`) là sandbox dữ liệu mẫu. Địa chỉ cũ `https://my.hitechcloud.vn/api` đã đóng với bên ngoài và chuyển hướng 308 sang production; `legacy` được giữ làm bí danh của `production`.
 
 ## Cài đặt (settings)
 
 | Thiết lập | Mặc định | Mô tả |
 | --- | --- | --- |
-| `hitechcloud.environment` | `production` | `production` = `https://api.hitechcloud.vn`, `ote` = `https://ote.hitechcloud.vn` (sandbox), `legacy` = `https://my.hitechcloud.vn/api`. |
+| `hitechcloud.environment` | `production` | `production` = `https://api.hitechcloud.vn/api`, `ote` = `https://ote.hitechcloud.vn/api` (sandbox), `legacy` = `https://api.hitechcloud.vn/api`. |
 | `hitechcloud.apiUrl` | trống | Ghi đè địa chỉ gốc. Thứ tự ưu tiên: thiết lập này, rồi `HITECHCLOUD_API_URL`, rồi môi trường. |
 | `hitechcloud.mcp.enabled` | `true` | Đăng ký máy chủ MCP HiTechCloud với VS Code. |
 | `hitechcloud.mcp.usePersonalToken` | `false` | Gửi token cá nhân đã lưu làm header `Authorization` cho MCP thay cho OAuth. |
@@ -122,7 +122,7 @@ npx @vscode/vsce package --no-dependencies
 Chạy thử thật lớp client, chỉ đọc (thông tin đăng nhập lấy từ biến môi trường, không in ra):
 
 ```bash
-HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api HITECHCLOUD_TOKEN=hbuat_… npm run smoke
+HITECHCLOUD_API_URL=https://api.hitechcloud.vn/api HITECHCLOUD_TOKEN=hbuat_… npm run smoke
 ```
 
 ## Giấy phép

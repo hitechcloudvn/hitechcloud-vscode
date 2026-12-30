@@ -1,8 +1,18 @@
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud cho Visual Studio Code: Xem tài khoản, gọi User API và cho Copilot truy cập ngay trong trình soạn thảo"></p>
+
 # HiTechCloud cho Visual Studio Code
 
-[English](README.md) · [Tài liệu](https://developers.hitechcloud.vn/vscode) · [User API](https://developers.hitechcloud.vn/user-api) · [Kết nối MCP](https://developers.hitechcloud.vn/ket-noi-mcp)
+[English](README.md) · **Tiếng Việt**
 
-Quản lý tài khoản HiTechCloud ngay trong trình soạn thảo: xem dịch vụ, tên miền, vùng DNS, hoá đơn và phiếu hỗ trợ, gọi mọi endpoint User API, và cho GitHub Copilot (chế độ agent) làm việc với tài khoản của bạn qua máy chủ MCP HiTechCloud.
+Làm việc với tài khoản HiTechCloud mà không cần rời trình soạn thảo: dịch vụ, tên miền, vùng DNS, hoá đơn, phiếu hỗ trợ ở Activity Bar, gọi mọi endpoint User API từ Command Palette, và máy chủ MCP HiTechCloud đăng ký sẵn cho GitHub Copilot ở chế độ agent. Xem thêm [tài liệu](https://developers.hitechcloud.vn/vscode), [User API](https://developers.hitechcloud.vn/user-api) và [hướng dẫn kết nối MCP](https://developers.hitechcloud.vn/ket-noi-mcp).
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-vscode-vi.pptx), [PDF](docs/presentation/hitechcloud-vscode-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Tiện ích làm được gì: Mục xem tài khoản; Gọi API; MCP cho Copilot; SecretStorage; Snippet; Hai ngôn ngữ"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Cài đặt → Đăng nhập → Xem → Dùng Copilot"></p>
 
 ## Tính năng
 
@@ -128,3 +138,7 @@ HITECHCLOUD_API_URL=https://api.hitechcloud.vn/api HITECHCLOUD_TOKEN=hbuat_… n
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)

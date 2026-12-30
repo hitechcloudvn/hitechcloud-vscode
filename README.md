@@ -1,8 +1,18 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud for Visual Studio Code: Browse your account, call the User API and give Copilot access from the editor"></p>
+
 # HiTechCloud for Visual Studio Code
 
-[Tiếng Việt](README.vi.md) · [Documentation](https://developers.hitechcloud.vn/vscode) · [User API](https://developers.hitechcloud.vn/user-api) · [Connect MCP](https://developers.hitechcloud.vn/ket-noi-mcp)
+**English** · [Tiếng Việt](README.vi.md)
 
-Manage your HiTechCloud account without leaving the editor: browse services, domains, DNS zones, invoices and support tickets, call any User API endpoint, and give GitHub Copilot (agent mode) access to your account through the HiTechCloud MCP server.
+Work with your HiTechCloud account without leaving the editor: services, domains, DNS zones, invoices and support tickets in the Activity Bar, any User API call from the Command Palette, and the HiTechCloud MCP server registered for GitHub Copilot agent mode. Read more in the [documentation](https://developers.hitechcloud.vn/vscode), the [User API reference](https://developers.hitechcloud.vn/user-api) and the [MCP guide](https://developers.hitechcloud.vn/ket-noi-mcp).
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-vscode-en.pptx), [PDF](docs/presentation/hitechcloud-vscode-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the extension does: Account views; Call API; MCP for Copilot; SecretStorage; Snippets; Two languages"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Install → Sign in → Browse → Use Copilot"></p>
 
 ## Features
 
@@ -130,3 +140,7 @@ HITECHCLOUD_API_URL=https://api.hitechcloud.vn/api HITECHCLOUD_TOKEN=hbuat_… n
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
